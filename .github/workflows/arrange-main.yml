@@ -1,0 +1,24 @@
+name: Arrange main source
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/arrange-main.yml
+permissions:
+  contents: write
+jobs:
+  arrange:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          mkdir -p public
+          cp og.jpg public/og.jpg
+          git rm -q .nojekyll og.jpg favicon.svg robots.txt sitemap.xml assets/index-B5HXZ1gk.css assets/index-CoqfX1LG.js
+          git add public/og.jpg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add public/og.jpg and remove old built files on main"
+          git push origin HEAD:main
